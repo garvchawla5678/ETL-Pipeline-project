@@ -1,13 +1,10 @@
-# Environment variables (contains secrets/credentials)
 .env
 .env.local
 .env.*.local
 
-# Data files (large files, raw data)
 *.csv
 *.html
 
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -29,28 +26,22 @@ wheels/
 .installed.cfg
 *.egg
 
-# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# Virtual environments
 venv/
 ENV/
 env/
 .venv/
 
-# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# OS files
 .DS_Store
 Thumbs.db
 
-# Logs
 *.log
 
-# AWS credentials (if any)
 .aws/
 credentials
