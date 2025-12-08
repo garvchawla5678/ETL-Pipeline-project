@@ -23,7 +23,7 @@ where, params = get_filters(cursor)
 mode = st.radio("Compare Mode", ["Specific Phones", "Brands"])
 
 if mode == "Specific Phones":
-    phone_sql = f"SELECT DISTINCT name FROM phones {where} ORDER BY name"
+    phone_sql = f"SELECT DISTINCT name FROM smartphones {where} ORDER BY name"
     phone_data = run_query(cursor, phone_sql, params)
     phone_names = [row[0] for row in phone_data] if phone_data else []
 
@@ -39,7 +39,7 @@ if mode == "Specific Phones":
                         COALESCE(main_camera_mp, 0) as main_camera_mp,
                         COALESCE("battery_in_mAh", 0) as battery_in_mAh,
                         COALESCE(processor_freq_ghz, 0) as processor_freq_ghz
-                        FROM phones {phone_cond}
+                        FROM smartphones {phone_cond}
                            """
         comp_data = run_query(cursor, comp_sql,phone_params)
 
@@ -73,7 +73,7 @@ if mode == "Specific Phones":
         else:
             st.warning("No data for selected phones")
 else:
-    brand_sql = f"SELECT DISTINCT brand FROM phones {where} ORDER BY brand"
+    brand_sql = f"SELECT DISTINCT brand FROM smartphones {where} ORDER BY brand"
     brand_data = run_query(cursor, brand_sql, params)
     avail_brands = [row[0] for row in brand_data] if brand_data else []
 
@@ -88,7 +88,7 @@ else:
                         COUNT(*) as models,
                         ROUND(AVG(ram), 1) as avg_ram,
                         AVG(COALESCE(main_camera_mp, 0)) as avg_camera
-                        FROM phones {brand_cond}
+                        FROM smartphones {brand_cond}
                         GROUP BY brand
                         ORDER BY avg_price DESC
                           """

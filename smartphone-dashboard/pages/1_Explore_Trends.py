@@ -20,7 +20,7 @@ st.subheader("1. Price Distribution & Outliers")
 col1, col2 = st.columns(2)
 
 with col1:
-    hist_query = f"SELECT price FROM phones {where} ORDER BY RANDOM() LIMIT 1000"
+    hist_query = f"SELECT price FROM smartphones {where} ORDER BY RANDOM() LIMIT 1000"
     hist_data = run_query(cursor, hist_query, params)
     if hist_data:
         df_hist = pd.DataFrame(hist_data, columns=['price'])
@@ -30,7 +30,7 @@ with col1:
         st.plotly_chart(fig, use_container_width=True)
 
 with col2:
-    box_query = f"SELECT price FROM phones {where}"
+    box_query = f"SELECT price FROM smartphones {where}"
     box_data = run_query(cursor, box_query, params)
     if box_data:
         df_box = pd.DataFrame(box_data, columns=['price'])
@@ -41,7 +41,7 @@ with col2:
 st.subheader("2. Price vs Spec-Score (Size = RAM, Color = Brand)")
 scatter_query = f"""
 SELECT "name", price, "spec-score", ram, brand, "battery_in_mAh", main_camera_mp 
-FROM phones {where} 
+FROM smartphones {where} 
 ORDER BY RANDOM() LIMIT 1000
 """
 scatter_data = run_query(cursor, scatter_query, params)
@@ -64,7 +64,7 @@ uplift_query = f"""
 SELECT has_5g, 
        ROUND(AVG(price)) AS avg_price,
        COUNT(*) AS count
-FROM phones {where}
+FROM smartphones {where}
 GROUP BY has_5g
 """
 uplift_data = run_query(cursor, uplift_query, params)
@@ -84,7 +84,7 @@ SELECT brand,
        ROUND(AVG(price)) AS avg_price,
        ROUND(AVG("spec-score"),1) AS avg_spec,
        COUNT(*) AS models
-FROM phones {where}
+FROM smartphones {where}
 GROUP BY brand
 HAVING COUNT(*) >= 5
 ORDER BY avg_price DESC
@@ -105,7 +105,7 @@ st.subheader("5. Which Specs Actually Drive Price? (Correlation Matrix)")
 corr_query = f"""
 SELECT price, "spec-score", ram, "battery_in_mAh", processor_freq_ghz, 
        main_camera_mp, display_inches, ppi, display_refresh_rate
-FROM phones {where} 
+FROM smartphones {where} 
 LIMIT 1000
 """
 corr_data = run_query(cursor, corr_query, params)

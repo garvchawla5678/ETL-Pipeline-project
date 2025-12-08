@@ -20,7 +20,7 @@ cursor = conn.cursor()
 
 where, params = get_filters(cursor)
 
-phone_query = f"SELECT DISTINCT name FROM phones {where} ORDER BY name "
+phone_query = f"SELECT DISTINCT name FROM smartphones {where} ORDER BY name "
 phone_data = run_query(cursor, phone_query, params)
 phone_names =[row[0] for row in phone_data]
 
@@ -31,7 +31,7 @@ if phone_names:
     detail_query = f'''
         SELECT name, brand, price, "spec-score", ram, "battery_in_mAh",
                COALESCE(main_camera_mp,0) as main_camera_mp, display_inches, COALESCE(processor_freq_ghz,0) as processor_freq_ghz, ppi, display_refresh_rate
-        FROM phones
+        FROM smartphones
         {where} AND name = %s
     '''
 
@@ -61,7 +61,7 @@ if phone_names:
                     MAX("battery_in_mAh") as max_battery,
                     MAX(COALESCE(processor_freq_ghz,0)) as max_freq,
                     MAX(ppi) as max_ppi
-                    FROM phones {where} """
+                    FROM smartphones {where} """
     max_data = run_query(cursor, max_sql, params)
     selected = result[0]
     if max_data:
@@ -107,7 +107,7 @@ if phone_names:
                     GROUP (ORDER BY "battery_in_mAh") as p75_battery,
                         AVG (COALESCE(processor_freq_ghz,0)) as avg_freq, PERCENTILE_CONT(0.75) WITHIN
                     GROUP (ORDER BY COALESCE(processor_freq_ghz,0)) as p75_freq
-                    FROM phones {where}
+                    FROM smartphones {where}
                         """
     stats_data = run_query(cursor, stats_sql, params)
     if stats_data:
@@ -152,7 +152,7 @@ if phone_names:
     st.subheader("Similar Phones (Same Brand, ±10% Price)")
     sim_values = [selected[1], selected[2] * 0.9, selected[2] * 1.1]
     sim_sql = f"""  SELECT name, price, "spec-score"
-                      FROM phones
+                      FROM smartphones
                       WHERE brand = %s
                       AND price BETWEEN %s AND %s
                       ORDER BY "spec-score" DESC LIMIT 5

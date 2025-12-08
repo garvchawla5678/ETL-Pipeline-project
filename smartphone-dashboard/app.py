@@ -25,7 +25,7 @@ try:
     cursor = conn.cursor()
 
     st.sidebar.header("🔍 Filters")
-    cursor.execute("SELECT DISTINCT brand FROM phones ORDER BY brand")
+    cursor.execute("SELECT DISTINCT brand FROM smartphones ORDER BY brand")
     brand_list = [row[0] for row in cursor.fetchall()]
     brands = st.sidebar.multiselect("Brands", brand_list)
 
@@ -52,7 +52,7 @@ try:
     where = "WHERE " + " AND ".join(where_conditions)
 
     with st.spinner("Loading metrics..."):
-        count_query = f"SELECT COUNT(*) FROM phones {where}"
+        count_query = f"SELECT COUNT(*) FROM smartphones {where}"
         count_results = run_query(cursor, count_query, params)
         total = count_results[0][0] if count_results else 0
 
@@ -63,7 +63,7 @@ try:
         ROUND(AVG("spec-score"), 2) AS avg_spec, 
         MAX("spec-score") AS max_spec,
         ROUND(AVG(has_5g::int), 2) * 100 AS has_5g_pct
-    FROM phones {where}
+    FROM smartphones {where}
     """
     metrics_results = run_query(cursor, metrics_query, params)
     if metrics_results:
@@ -78,7 +78,7 @@ try:
     col_g1, col_g2 = st.columns(2)
 
     with col_g1:
-        hist_query = f"SELECT price FROM phones {where} ORDER BY RANDOM() LIMIT 500"
+        hist_query = f"SELECT price FROM smartphones {where} ORDER BY RANDOM() LIMIT 500"
         hist_results = run_query(cursor, hist_query, params)
         if hist_results:
             hist_df = pd.DataFrame(hist_results, columns=['price'])
@@ -89,7 +89,7 @@ try:
             st.plotly_chart(fig_hist, use_container_width=True)
 
     with col_g2:
-        brand_query = f"SELECT brand, COUNT(*) as count FROM phones {where} GROUP BY brand ORDER BY count DESC LIMIT 8"
+        brand_query = f"SELECT brand, COUNT(*) as count FROM smartphones {where} GROUP BY brand ORDER BY count DESC LIMIT 8"
         brand_results = run_query(cursor, brand_query, params)
         if brand_results:
             brand_df = pd.DataFrame(brand_results, columns=['brand', 'count'])
@@ -105,7 +105,7 @@ try:
     table_query = f"""
     SELECT "name", price, "spec-score", processor_name, display_inches, ppi, 
            display_refresh_rate, main_camera_mp 
-    FROM phones {where} 
+    FROM smartphones {where} 
     ORDER BY "spec-score" DESC, price ASC LIMIT 20
     """
     table_results = run_query(cursor, table_query, params)

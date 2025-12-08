@@ -2,19 +2,26 @@ import streamlit as st
 import psycopg2
 from dotenv import load_dotenv
 import os
+import atexit
 
 load_dotenv()
 
 
 @st.cache_resource
 def get_connection():
-    return psycopg2.connect(
-        host='localhost',
+    conn = psycopg2.connect(
+        host=os.getenv('RDS_ENDPOINT'),
         user='postgres',
-        password='g@Rvv#78*1234',
+        password=os.getenv('RDS_PASSWORD'),
         port='5432',
-        database='phones_local'
+        dbname='phones',
+        connect_timeout=10,
+        options='-c statement_timeout=30000'
     )
+
+    atexit.register(lambda: conn.close() if not conn.closed else None)
+    
+    return conn
 
 
 def run_query(cursor, query_obj, params=None):
@@ -24,6 +31,10 @@ def run_query(cursor, query_obj, params=None):
         else:
             cursor.execute(query_obj)
         return cursor.fetchall()
+    except psycopg2.OperationalError as e:
+        st.error("Database connection lost. Reconnecting...")
+        get_connection.clear()
+        st.rerun()
     except Exception as e:
         st.error(f"Query error: {e}")
         return []
@@ -32,7 +43,7 @@ def run_query(cursor, query_obj, params=None):
 def get_filters(cursor):
     st.sidebar.header("🔍 Filters")
     
-    cursor.execute("SELECT DISTINCT brand FROM phones ORDER BY brand")
+    cursor.execute("SELECT DISTINCT brand FROM smartphones ORDER BY brand")
     brand_list = [row[0] for row in cursor.fetchall()]
     brands = st.sidebar.multiselect("Brands", brand_list)
 
