@@ -2,7 +2,6 @@
 .env.local
 .env.*.local
 
-*.csv
 *.html
 
 __pycache__/

@@ -10,11 +10,11 @@ load_dotenv()
 @st.cache_resource
 def get_connection():
     conn = psycopg2.connect(
-        host=os.getenv('RDS_ENDPOINT'),
+        host=os.getenv('DB_HOST'),
         user='postgres',
-        password=os.getenv('RDS_PASSWORD'),
+        password=os.getenv('PG_PASSWORD'),
         port='5432',
-        dbname='phones',
+        dbname=os.getenv('DB_NAME'),
         connect_timeout=10,
         options='-c statement_timeout=30000'
     )
