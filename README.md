@@ -29,7 +29,8 @@ ETL-Pipeline-project/
 │   ├── db_utils.py
 │   ├── __init__.py
 ├── Smartphone-Insights-Hub.gif
-├── .gitignore     
+├── .gitignore
+├── cleaned_3.csv     
 ├── requirements.txt       
 ├── .env.example                       
 └── README.md  
@@ -48,7 +49,7 @@ ETL-Pipeline-project/
     ```
    2. **Import CSV:**
     ```bash
-   psql -h localhost -U postgres -d phones_local` → `\copy smartphones FROM 'data/cleaned_3.csv' CSV HEADER
+   psql -h localhost -U postgres -d phones_local` → `\copy smartphones FROM 'cleaned_3.csv' CSV HEADER
    ```
    (Create table first if needed)
    3. **Copy** `.env.example` to `.env`, run `streamlit run app.py`.
