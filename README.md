@@ -3,6 +3,7 @@
 
 An end-to-end ETL pipeline + interactive Streamlit dashboard for analyzing 958 smartphones (price, specs, trends). Built with SQL queries and Plotly visualizations.
 
+## 📊 Dataset: https://www.kaggle.com/datasets/garvchawla78/cleaned-smartphone-specs-dataset-2025-958-phones/data
 
 ## APP Demo
 
