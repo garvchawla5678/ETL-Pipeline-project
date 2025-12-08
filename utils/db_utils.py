@@ -11,12 +11,13 @@ load_dotenv()
 def get_connection():
     conn = psycopg2.connect(
         host=os.getenv('RDS_ENDPOINT'),
-        user='postgres',
         password=os.getenv('RDS_PASSWORD'),
-        port='5432',
-        dbname='phones',
+        user=os.getenv('DB_USER'),
+        port='6543',
+        dbname='postgres',
         connect_timeout=10,
-        options='-c statement_timeout=30000'
+        options='-c statement_timeout=30000',
+        sslmode='require'
     )
 
     atexit.register(lambda: conn.close() if not conn.closed else None)
